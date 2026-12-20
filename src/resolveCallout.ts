@@ -1,6 +1,5 @@
 export type CalloutState =
-  | { hidden: true }
-  | { hidden: false; className: string; text: string };
+  { hidden: true } | { hidden: false; className: string; text: string };
 
 export function resolveCallout({
   funnelNotRequired,

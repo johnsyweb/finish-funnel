@@ -26,10 +26,7 @@ import type {
 } from "./types";
 
 export type EventResultFinisherState =
-  | "not-yet-finished"
-  | "finish-line-blocked"
-  | "queued"
-  | "tokened";
+  "not-yet-finished" | "finish-line-blocked" | "queued" | "tokened";
 
 export type EventResultAtMoment = {
   position: number;
