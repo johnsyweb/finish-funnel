@@ -6,3 +6,7 @@ allowBuilds:
   esbuild: true
 overrides:
   cross-spawn: ">=7.1.2 <8"
+# puppeteer resolution can select a chromium-bidi release without trusted-publisher
+# evidence (same fleet exception as foretoken and tampermonkey-parkrun).
+trustPolicyExclude:
+  - chromium-bidi@157.0.8090-0
