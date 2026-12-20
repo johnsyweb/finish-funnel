@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Install dependencies from the frozen lockfile"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+# Chrome is only needed to regenerate the reference screenshot, so skip it here.
+export PUPPETEER_SKIP_DOWNLOAD=1
+
+aube ci
