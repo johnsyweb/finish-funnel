@@ -6,7 +6,7 @@
   "description": "Size a parkrun finish funnel for orderly finish token handover",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && npm run build:userscript",
+    "build": "tsc && vite build && aube run build:userscript",
     "build:userscript": "tsc && vite build --config vite.userscript.config.ts && cp dist/finish-funnel.user.js finish-funnel.user.js",
     "screenshot": "tsx scripts/generate-screenshot.ts",
     "preview": "vite preview",
@@ -32,5 +32,6 @@
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.0",
     "vitest": "5.1.2"
-  }
+  },
+  "packageManager": "aube@2.11.3"
 }
