@@ -71,4 +71,6 @@ GitHub Actions runs lint, typecheck, format check, tests, and build on every pus
 - deploy the landing page (`dist/`) to GitHub Pages at `/finish-funnel/`
 - sync `finish-funnel.user.js` to the repository root for raw GitHub install URLs
 
+Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with membership managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The `aube-lock` workflow regenerates `aube-lock.yaml` and runs `./script/cibuild` on Renovate branches (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). Run `mise run update-deps` to bump within the ranges in `package.json` locally.
+
 Enable **GitHub Pages** in the repository settings (source: GitHub Actions). Point `www.johnsy.com/finish-funnel/` at the Pages deployment when ready.
