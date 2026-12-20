@@ -27,7 +27,7 @@ jobs:
           install: true
 
       - name: Install dependencies
-        run: aube install
+        run: aube ci
 
       - name: Lint
         run: aube run lint
@@ -43,7 +43,7 @@ jobs:
           install: true
 
       - name: Install dependencies
-        run: aube install
+        run: aube ci
 
       - name: Type check
         run: aube run typecheck
@@ -59,7 +59,7 @@ jobs:
           install: true
 
       - name: Install dependencies
-        run: aube install
+        run: aube ci
 
       - name: Format check
         run: aube run format:check
@@ -75,7 +75,7 @@ jobs:
           install: true
 
       - name: Install dependencies
-        run: aube install
+        run: aube ci
 
       - name: Test
         run: aube test
@@ -92,7 +92,7 @@ jobs:
           install: true
 
       - name: Install dependencies
-        run: aube install
+        run: aube ci
 
       - name: Build
         run: aube run build

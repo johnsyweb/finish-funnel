@@ -7,7 +7,7 @@ Size a parkrun finish funnel so Finish Tokens can be handed out in order during 
 Visit [johnsy.com/finish-funnel/](https://www.johnsy.com/finish-funnel/) or install the userscript directly:
 
 ```bash
-npm run build:userscript
+aube run build:userscript
 ```
 
 Install `dist/finish-funnel.user.js` in Tampermonkey, Userscripts, or Violentmonkey.
@@ -28,6 +28,12 @@ mise run check
 ```
 
 Git hooks are managed by [hk](https://hk.jdx.dev/); `mise run setup` runs `hk install --mise`.
+
+`mise run cibuild` runs the same gate as CI: frozen install, audit, typecheck, lint, format check, tests and build. Installs use aube's paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)), so Chrome is not downloaded on install. Install it before regenerating the screenshot:
+
+```bash
+aube exec puppeteer browsers install chrome
+```
 
 ## Landing page
 

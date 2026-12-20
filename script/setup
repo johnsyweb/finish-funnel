@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+#MISE description="Install dependencies and register git hooks"
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
