@@ -1,13 +1,13 @@
 import {
+  LANDING_PAGE_DESCRIPTION,
   OG_IMAGE_URL,
   SITE_HOMEPAGE,
-  USERSCRIPT_DESCRIPTION,
   USERSCRIPT_NAME,
 } from "./siteConstants";
 
 const PAGE_TITLE =
   "Finish Funnel | Size a parkrun finish funnel for orderly token handover";
-const PAGE_DESCRIPTION = USERSCRIPT_DESCRIPTION;
+const PAGE_DESCRIPTION = LANDING_PAGE_DESCRIPTION;
 
 const jsonLdSoftwareApplication = {
   "@context": "https://schema.org",

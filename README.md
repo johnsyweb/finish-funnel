@@ -31,7 +31,9 @@ Git hooks are managed by [hk](https://hk.jdx.dev/); `mise run setup` runs `hk in
 
 ## Landing page
 
-The web build is a static landing page at [johnsy.com/finish-funnel/](https://www.johnsy.com/finish-funnel/) with install instructions, beta status, and privacy information — styled like the [parkrun Userscripts](https://www.johnsy.com/tampermonkey-parkrun/) microsite. Install URL:
+The web build is a static landing page at [johnsy.com/finish-funnel/](https://www.johnsy.com/finish-funnel/) with install instructions, beta status, and privacy information — styled like the [parkrun Userscripts](https://www.johnsy.com/tampermonkey-parkrun/) microsite. The page's meta description is `LANDING_PAGE_DESCRIPTION` in `src/siteConstants.ts` (kept between 120 and 160 characters, separate from the userscript's `@description`). `public/sitemap.xml` is built into the site and listed by the [johnsy.com sitemap index](https://www.johnsy.com/sitemap-index.xml); keep it to the landing page only.
+
+Install URL:
 
 `https://raw.githubusercontent.com/johnsyweb/finish-funnel/refs/heads/main/finish-funnel.user.js`
 

@@ -12,6 +12,9 @@ export const USERSCRIPT_NAME = "parkrun Finish Funnel (beta)" as const;
 export const USERSCRIPT_DESCRIPTION =
   "Beta. Size a parkrun finish funnel for orderly finish token handover on results pages." as const;
 
+export const LANDING_PAGE_DESCRIPTION =
+  "Beta: size a parkrun finish funnel for orderly finish token handover on results pages, so event teams can plan funnel length from real results." as const;
+
 export const SCREENSHOT_REFERENCE_URL =
   "https://www.parkrun.com.au/albertmelbourne/results/669/" as const;
 
