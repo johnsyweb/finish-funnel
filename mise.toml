@@ -2,7 +2,7 @@
 HK_MISE = "1"
 
 [tools]
-aube = "2.11.3"
+aube = "2.12.0"
 node = "26"
 hk = "latest"
 
