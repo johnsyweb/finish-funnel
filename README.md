@@ -74,3 +74,7 @@ GitHub Actions runs lint, typecheck, format check, tests, and build on every pus
 Dependencies are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with membership managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The `aube-lock` workflow regenerates `aube-lock.yaml` and runs `./script/cibuild` on Renovate branches (see [ADR 0002](docs/adr/0002-renovate-for-dependency-updates.md)). `main` requires green `renovate-verify`, `lint`, `typecheck`, `format-check`, `test` and `build` checks ([johnsyweb/github-infra](https://github.com/johnsyweb/github-infra) ruleset). `GITHUB_TOKEN` cannot bypass that ruleset on this user-owned account, so the `sync-userscript` job pushes over SSH with the write deploy key titled `semantic-release` (Actions secret `RELEASE_DEPLOY_KEY`). Keep only that write key, because every write deploy key inherits the bypass. Run `mise run update-deps` to bump within the ranges in `package.json` locally.
 
 Enable **GitHub Pages** in the repository settings (source: GitHub Actions). Point `www.johnsy.com/finish-funnel/` at the Pages deployment when ready.
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
