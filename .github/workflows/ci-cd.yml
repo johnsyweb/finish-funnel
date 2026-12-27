@@ -149,7 +149,7 @@ jobs:
       - name: Commit userscript artefact
         uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
-          commit_message: 'chore: sync finish-funnel.user.js from build [skip ci]'
+          commit_message: "chore: sync finish-funnel.user.js from build [skip ci]"
           file_pattern: finish-funnel.user.js
           branch: main
 
