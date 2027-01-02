@@ -16,7 +16,7 @@ On a parkrun event results page, click **Analyse finish funnel** to inject the *
 
 ## Development
 
-Requires [mise](https://mise.jdx.dev/) with [aube](https://github.com/endevco/aube) and [hk](https://hk.jdx.dev/) (see `mise.toml`).
+Requires [mise](https://mise.jdx.dev/) with [aube](https://github.com/endevco/aube) and [hk](https://hk.jdx.dev/) (see `mise.toml`). hk is pinned to 2.19.0 because mise currently rejects the 2.20.0 packslip, which is signed from `main` rather than a version tag. That pin, and the matching Renovate hold, are marked with a `TODO`.
 
 ```bash
 mise run setup

@@ -7,6 +7,11 @@
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "TODO: allow hk 2.20.0 once mise accepts packslips signed from main",
+      "matchDepNames": ["hk"],
+      "allowedVersions": "!/2\\.20\\.0/"
     }
   ]
 }
