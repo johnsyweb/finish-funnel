@@ -16,7 +16,7 @@ On a parkrun event results page, click **Analyse finish funnel** to inject the *
 
 ## Development
 
-Requires [mise](https://mise.jdx.dev/) with [aube](https://github.com/endevco/aube) and [hk](https://hk.jdx.dev/) (see `mise.toml`).
+Requires [mise](https://mise.jdx.dev/) with [aube](https://github.com/endevco/aube) and [hk](https://hk.jdx.dev/) (see `mise.toml`). hk is pinned to 2.19.0 because mise currently rejects the 2.20.0 packslip, which is signed from `main` rather than a version tag. That pin, and the matching Renovate hold, are marked with a `TODO`. [glyptodont](https://github.com/johnsyweb/glyptodont) fails CI and `mise run cibuild` once a `TODO` is more than seven days old, so the pin is removed after mise can install current hk.
 
 ```bash
 mise run setup
@@ -29,7 +29,7 @@ mise run check
 
 Git hooks are managed by [hk](https://hk.jdx.dev/); `mise run setup` runs `hk install --mise`.
 
-`mise run cibuild` runs the same gate as CI: frozen install, audit, typecheck, lint, format check, tests and build. Installs use aube's paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)), so Chrome is not downloaded on install. Install it before regenerating the screenshot:
+`mise run cibuild` runs the same gate as CI: frozen install, audit, overdue `TODO` check, typecheck, lint, format check, tests and build. `mise run todos` fails when a `TODO` is more than seven days old; it needs [Docker](https://docs.docker.com/get-docker/) and the full git history. Installs use aube's paranoid settings in [`aube-workspace.yaml`](aube-workspace.yaml) (see [ADR 0001](docs/adr/0001-aube-paranoid-package-manager.md)), so Chrome is not downloaded on install. Install it before regenerating the screenshot:
 
 ```bash
 aube exec puppeteer browsers install chrome
@@ -66,7 +66,7 @@ See `CONTEXT.md` for domain language.
 
 ## CI/CD
 
-GitHub Actions runs lint, typecheck, format check, tests, and build on every push and pull request to `main`. Merges to `main` also:
+GitHub Actions runs lint (including the overdue `TODO` check), typecheck, format check, tests, and build on every push and pull request to `main`. Merges to `main` also:
 
 - deploy the landing page (`dist/`) to GitHub Pages at `/finish-funnel/`
 - sync `finish-funnel.user.js` to the repository root for raw GitHub install URLs

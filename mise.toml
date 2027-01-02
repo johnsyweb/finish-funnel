@@ -4,7 +4,8 @@ HK_MISE = "1"
 [tools]
 aube = "2.13.0"
 node = "26"
-hk = "latest"
+# TODO: unpin hk and restore "latest" once mise accepts packslips signed from main.
+hk = "2.19.0"
 
 [task_config]
 includes = ["./script"]
